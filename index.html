@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Convite Especial</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: linear-gradient(135deg, #ffe6f0, #ffd6eb);
+    overflow: hidden;
+    margin: 0;
+}
+
+.container {
+    margin-top: 120px;
+}
+
+h1 {
+    font-size: 26px;
+    padding: 0 20px;
+}
+
+button {
+    padding: 14px 28px;
+    font-size: 18px;
+    margin: 15px;
+    cursor: pointer;
+    border-radius: 10px;
+    border: none;
+    transition: 0.3s ease;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+#sim {
+    background: linear-gradient(45deg, #ff4da6, #ff66b3);
+    color: white;
+}
+
+#sim:hover {
+    transform: scale(1.1);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+#nao {
+    background: linear-gradient(45deg, #555, #777);
+    color: white;
+    position: absolute;
+}
+
+#nao:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+<audio id="musica" loop>
+    <source src="better-together.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+    <h1>Gostaria de ter uma nova chance de me encontrar com você, para bater um papo e poder rir um pouco. Topa se encontrar comigo para um jantar às 20:00? 😊</h1>
+    <button id="sim">Sim</button>
+    <button id="nao">Não</button>
+</div>
+
+<script>
+
+let fase = 1;
+let contador = 0;
+let musicaIniciada = false;
+
+const nao = document.getElementById("nao");
+const sim = document.getElementById("sim");
+const musica = document.getElementById("musica");
+
+// 🎵 Função para tocar música uma única vez
+function iniciarMusica() {
+    if (!musicaIniciada) {
+        musica.play().catch(()=>{});
+        musicaIniciada = true;
+    }
+}
+
+// Qualquer clique na tela inicia música
+document.addEventListener("click", iniciarMusica);
+
+// Também garante no toque (mobile)
+document.addEventListener("touchstart", iniciarMusica);
+
+function mover() {
+    const larguraTela = window.innerWidth - nao.offsetWidth;
+    const alturaTela = window.innerHeight - nao.offsetHeight;
+
+    nao.style.position = "absolute";
+    nao.style.left = Math.random() * larguraTela + "px";
+    nao.style.top = Math.random() * alturaTela + "px";
+}
+
+nao.onclick = function() {
+
+    iniciarMusica();
+
+    if (fase === 1) {
+        if (contador < 6) {
+            mover();
+            contador++;
+        } else {
+            fase = 2;
+            contador = 0;
+            nao.innerText = "Tenho certeza que não";
+        }
+        return;
+    }
+
+    if (fase === 2) {
+        if (contador < 3) {
+            mover();
+            contador++;
+        } else {
+            fase = 3;
+            contador = 0;
+        }
+        return;
+    }
+
+    if (fase === 3) {
+        contador++;
+        if (contador >= 1) {
+            window.location.href = "nao.html";
+        }
+    }
+};
+
+sim.onclick = function() {
+    iniciarMusica();
+    window.location.href = "sim.html";
+};
+
+</script>
+
+</body>
+</html>
